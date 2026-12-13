@@ -1,0 +1,913 @@
+
+/* =========================================
+   APNA VIDEOCALL - GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    --bg-primary: #080d1d;
+    --bg-secondary: #101a30;
+    --bg-card: rgba(20, 30, 53, 0.72);
+
+    --accent-primary: #7467f0;
+    --accent-secondary: #20d9d2;
+
+    --text-primary: #f5f7ff;
+    --text-secondary: #9aa7bf;
+
+    --border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* =========================================
+   DASHBOARD PAGE
+========================================= */
+
+.dashboardPage {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 35%,
+            rgba(116, 103, 240, 0.12),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 15% 85%,
+            rgba(32, 217, 210, 0.07),
+            transparent 35%
+        ),
+        var(--bg-primary);
+
+    color: var(--text-primary);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background glow */
+
+.dashboardGlow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+    filter: blur(120px);
+
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.dashboardGlowOne {
+    top: 100px;
+    right: -150px;
+    background: #7467f0;
+}
+
+.dashboardGlowTwo {
+    bottom: -150px;
+    left: -120px;
+    background: #20d9d2;
+}
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.dashboardNavbar {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    min-height: 88px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid var(--border-color);
+
+    background: rgba(8, 13, 29, 0.72);
+    backdrop-filter: blur(20px);
+}
+
+/* Brand */
+
+.dashboardBrand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brandIcon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #7467f0,
+        #5143c8
+    );
+
+    box-shadow: 0 5px 25px rgba(116, 103, 240, 0.28);
+}
+
+.brandIcon svg {
+    font-size: 27px;
+    color: white;
+}
+
+.brandText h2 {
+    margin: 0;
+
+    color: white;
+
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brandText h2 span {
+    color: #8b7cff;
+}
+
+.brandText p {
+    margin: 3px 0 0;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: #8793ab;
+}
+
+/* Navbar actions */
+
+.dashboardNavActions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.dashboardNavActions .historyButton {
+    color: #c8d0e2;
+
+    text-transform: none;
+    font-size: 14px;
+
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.dashboardNavActions .historyButton:hover {
+    background: rgba(255,255,255,0.07);
+}
+
+.navDivider {
+    width: 1px;
+    height: 25px;
+    background: var(--border-color);
+}
+
+.dashboardNavActions .logoutButton {
+    color: #b9c4d8;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.dashboardNavActions .logoutButton:hover {
+    color: #ff7777;
+    background: rgba(255, 90, 90, 0.1);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.dashboardMain {
+    position: relative;
+    z-index: 1;
+
+    width: 86%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.dashboardWelcome {
+    min-height: 490px;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+
+    align-items: center;
+
+    gap: 35px;
+    padding: 45px 0 30px;
+}
+
+/* Welcome text */
+
+.welcomeContent {
+    max-width: 580px;
+}
+
+.welcomeBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 14px;
+
+    border: 1px solid rgba(32, 217, 210, 0.2);
+    border-radius: 30px;
+
+    background: rgba(32, 217, 210, 0.06);
+
+    color: #76ded9;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.onlineDot {
+    width: 7px;
+    height: 7px;
+
+    display: inline-block;
+
+    border-radius: 50%;
+    background: #20d9a2;
+
+    box-shadow: 0 0 10px rgba(32, 217, 162, 0.7);
+}
+
+.welcomeContent h1 {
+    margin: 25px 0 20px;
+
+    font-size: clamp(42px, 5.2vw, 66px);
+    font-weight: 750;
+
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+
+    color: #f7f8ff;
+}
+
+.welcomeContent h1 span {
+    background: linear-gradient(
+        90deg,
+        #9387ff,
+        #20d9d2
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcomeDescription {
+    max-width: 480px;
+
+    color: #9ca9c0;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Feature highlights */
+
+.welcomeFeatures {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.featureItem {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #c1cbe0;
+    font-size: 12px;
+}
+
+.featureIcon {
+    width: 31px;
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    color: #8e83ff;
+    background: rgba(116, 103, 240, 0.13);
+}
+
+.featureIcon svg {
+    font-size: 18px;
+}
+
+/* =========================================
+   HERO ILLUSTRATION
+========================================= */
+
+.dashboardIllustration {
+    position: relative;
+
+    min-height: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.illustrationGlow {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    background: rgba(116, 103, 240, 0.25);
+
+    filter: blur(90px);
+    border-radius: 50%;
+}
+
+.illustrationCard {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 470px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.illustrationCard img {
+    display: block;
+
+    width: 100%;
+    max-height: 380px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.25));
+}
+
+/* Floating information cards */
+
+.floatingCard {
+    position: absolute;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 13px 17px;
+
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 14px;
+
+    background: rgba(20, 30, 53, 0.78);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.floatingCardTop {
+    top: 35px;
+    right: -5px;
+}
+
+.floatingCardBottom {
+    bottom: 35px;
+    left: -5px;
+}
+
+.floatingIcon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(32, 217, 210, 0.12);
+    color: #20d9d2;
+}
+
+.floatingIcon svg {
+    font-size: 21px;
+}
+
+.purpleIcon {
+    color: #a397ff;
+    background: rgba(116, 103, 240, 0.16);
+}
+
+.floatingCard strong,
+.floatingCard span {
+    display: block;
+}
+
+.floatingCard strong {
+    color: white;
+    font-size: 12px;
+}
+
+.floatingCard span {
+    margin-top: 4px;
+    color: #9ca9c0;
+    font-size: 10px;
+}
+
+/* =========================================
+   MEETING JOIN SECTION
+========================================= */
+
+.meetingSection {
+    position: relative;
+
+    padding: 30px 34px;
+
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(26, 37, 66, 0.85),
+            rgba(16, 25, 47, 0.82)
+        );
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.16);
+}
+
+.meetingSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sectionEyebrow {
+    color: #8e83ff;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.meetingSectionHeader h2 {
+    margin: 8px 0;
+
+    font-size: 23px;
+    color: #f6f7ff;
+}
+
+.meetingSectionHeader p {
+    margin: 0;
+
+    color: #9ca9c0;
+    font-size: 13px;
+}
+
+.meetingSectionIcon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(116,103,240,0.2);
+    border-radius: 14px;
+
+    background: rgba(116,103,240,0.12);
+    color: #9b90ff;
+}
+
+.meetingSectionIcon svg {
+    font-size: 27px;
+}
+
+/* Join form */
+
+.meetingJoinForm {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.meetingInputWrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.meetingJoinButton {
+    min-width: 175px !important;
+    height: 56px;
+
+    border-radius: 12px !important;
+
+    background: linear-gradient(
+        120deg,
+        #7467f0,
+        #6050db
+    ) !important;
+
+    color: white !important;
+
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+
+    box-shadow: 0 8px 24px rgba(116,103,240,0.22) !important;
+
+    transition: transform 0.2s ease !important;
+}
+
+.meetingJoinButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(116,103,240,0.35) !important;
+}
+
+.meetingJoinButton:disabled {
+    opacity: 0.45;
+    color: white !important;
+}
+
+.meetingHint {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 17px;
+
+    color: #8290a9;
+    font-size: 11px;
+}
+
+.meetingHint svg {
+    font-size: 15px;
+    color: #20d9d2;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.dashboardFooter {
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #75829a;
+    font-size: 11px;
+}
+
+.dashboardFooter p {
+    margin: 0;
+}
+
+.footerStatus {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* =========================================
+   EXISTING LANDING PAGE STYLES
+========================================= */
+
+/* FIXED: Removed the unresolved background.png
+   reference. Uses CSS gradients instead. */
+
+.landingPageContainer {
+    width: 100%;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 35%,
+            rgba(116, 103, 240, 0.18),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #080d1d,
+            #101a30
+        );
+
+    color: white;
+}
+
+.landingPageContainer nav {
+    padding: 1.6rem 1.2rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.landingPageContainer nav h2 {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.landingPageContainer nav .navlist {
+    display: flex;
+    gap: 1.6rem;
+    cursor: pointer;
+}
+
+.landingMainContainer {
+    display: flex;
+    justify-content: space-between;
+
+    padding-inline: 3rem;
+    height: 80vh;
+
+    align-items: center;
+}
+
+.landingMainContainer > div:nth-child(1) {
+    font-size: 2.2rem;
+}
+
+.landingMainContainer > div:nth-child(1) div[role='button'] {
+    background: #7467f0;
+
+    width: fit-content;
+
+    padding: 1rem;
+    border-radius: 12px;
+
+    margin-top: 1.9rem;
+}
+
+.landingMainContainer > div:nth-child(1) div[role='button'] a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.landingMainContainer > div:nth-child(2) img {
+    height: 70vh;
+    width: auto;
+}
+
+/* =========================================
+   LEGACY CLASS SUPPORT
+========================================= */
+
+.navBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-inline: 20px;
+    text-align: center;
+}
+
+.meetContainer {
+    display: flex;
+    padding-inline: 20px;
+
+    height: 80vh;
+    gap: 10vw;
+
+    justify-content: center;
+}
+
+.leftPanel {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+}
+
+.rightPanel {
+    display: flex;
+    align-items: center;
+}
+
+.rightPanel > img {
+    width: 30vw;
+    height: auto;
+    border-radius: 20px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .dashboardMain {
+        width: 90%;
+    }
+
+    .dashboardWelcome {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 15px;
+    }
+
+    .welcomeContent h1 {
+        font-size: 48px;
+    }
+
+    .floatingCardTop {
+        right: 0;
+    }
+
+    .floatingCardBottom {
+        left: 0;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .dashboardNavbar {
+        min-height: 75px;
+        padding: 0 5%;
+    }
+
+    .brandIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brandText h2 {
+        font-size: 17px;
+    }
+
+    .brandText p {
+        font-size: 7px;
+    }
+
+    .dashboardNavActions {
+        gap: 7px;
+    }
+
+    .dashboardNavActions .historyButton {
+        font-size: 12px;
+        padding: 7px;
+        min-width: 0;
+    }
+
+    .dashboardMain {
+        width: 90%;
+    }
+
+    .dashboardWelcome {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 50px 0 20px;
+    }
+
+    .welcomeContent {
+        width: 100%;
+    }
+
+    .welcomeContent h1 {
+        font-size: 43px;
+        letter-spacing: -1.7px;
+    }
+
+    .welcomeDescription {
+        font-size: 14px;
+    }
+
+    .welcomeFeatures {
+        gap: 12px;
+    }
+
+    .dashboardIllustration {
+        width: 100%;
+        min-height: 270px;
+    }
+
+    .illustrationCard {
+        max-width: 340px;
+    }
+
+    .illustrationCard img {
+        max-height: 270px;
+    }
+
+    .floatingCard {
+        padding: 9px 11px;
+    }
+
+    .floatingCardTop {
+        top: 5px;
+        right: 0;
+    }
+
+    .floatingCardBottom {
+        bottom: 5px;
+        left: 0;
+    }
+
+    .meetingSection {
+        padding: 23px 18px;
+    }
+
+    .meetingSectionHeader h2 {
+        font-size: 20px;
+    }
+
+    .meetingJoinForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .meetingJoinButton {
+        width: 100%;
+    }
+
+    .dashboardFooter {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+
+        gap: 12px;
+        padding: 20px 0;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .brandText h2 {
+        font-size: 15px;
+    }
+
+    .dashboardNavActions .historyButton {
+        font-size: 11px;
+    }
+
+    .welcomeContent h1 {
+        font-size: 37px;
+    }
+
+    .welcomeBadge {
+        font-size: 8px;
+    }
+
+    .floatingCard strong {
+        font-size: 10px;
+    }
+
+    .floatingCard span {
+        font-size: 9px;
+    }
+
+}

@@ -1,0 +1,568 @@
+
+/* =====================================
+   APNA VIDEOCALL - LANDING PAGE
+   Modern Light Theme
+===================================== */
+
+.apnaLanding {
+    --landing-purple: #6545ed;
+    --landing-purple-dark: #5134d8;
+    --landing-text: #252440;
+    --landing-muted: #78809e;
+    --landing-border: #e9e9f5;
+
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #f8f8ff;
+    color: var(--landing-text);
+    font-family: "Segoe UI", sans-serif;
+}
+
+.apnaLanding * {
+    box-sizing: border-box;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.apnaLanding .landingNavbar {
+    min-height: 82px;
+    width: 100%;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid var(--landing-border);
+}
+
+.apnaLanding .landingBrand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.apnaLanding .landingBrand img {
+    width: 47px;
+    height: 47px;
+    object-fit: contain;
+}
+
+.apnaLanding .landingBrand h2 {
+    margin: 0;
+    color: var(--landing-text);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.apnaLanding .landingBrand h2 span {
+    color: var(--landing-purple);
+}
+
+.apnaLanding .landingBrand p {
+    margin: 3px 0 0;
+    color: #9698b1;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.apnaLanding .landingNavLinks {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.apnaLanding .landingNavLinks button {
+    min-height: 43px;
+    padding: 0 17px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #555875;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.apnaLanding .landingNavLinks .landingGuest:hover {
+    background: #f5f3ff;
+    color: var(--landing-purple);
+}
+
+.apnaLanding .landingNavLinks .landingRegister {
+    border-color: #e4e0fa;
+    color: var(--landing-purple);
+    background: #ffffff;
+}
+
+.apnaLanding .landingNavLinks .landingRegister:hover {
+    border-color: var(--landing-purple);
+    background: #f5f3ff;
+}
+
+.apnaLanding .landingNavLinks .landingLogin {
+    min-width: 95px;
+    padding: 0 23px;
+    background: var(--landing-purple);
+    color: #ffffff;
+    border-color: var(--landing-purple);
+}
+
+.apnaLanding .landingNavLinks .landingLogin:hover {
+    background: var(--landing-purple-dark);
+    border-color: var(--landing-purple-dark);
+    box-shadow: 0 5px 14px rgba(101, 69, 237, 0.18);
+}
+
+/* =====================================
+   MAIN
+===================================== */
+
+.apnaLanding .landingMain {
+    width: 84%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.apnaLanding .landingHero {
+    min-height: 540px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 40px;
+    padding: 45px 0 35px;
+}
+
+.apnaLanding .landingHeroContent {
+    max-width: 650px;
+}
+
+.apnaLanding .landingTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #eeebff;
+    color: var(--landing-purple);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+}
+
+.apnaLanding .landingTag span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #20c9a1;
+}
+
+.apnaLanding .landingHeroContent h1 {
+    margin: 28px 0 20px;
+    color: var(--landing-text);
+    font-size: clamp(43px, 4.5vw, 65px);
+    line-height: 1.13;
+    letter-spacing: -2.5px;
+    font-weight: 780;
+}
+
+.apnaLanding .landingHeroContent h1 span {
+    color: var(--landing-purple);
+}
+
+.apnaLanding .landingDescription {
+    max-width: 520px;
+    margin: 0 0 28px;
+    color: var(--landing-muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.apnaLanding .landingActions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.apnaLanding .landingGetStarted {
+    min-height: 53px;
+    padding: 0 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 11px;
+    background: var(--landing-purple);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(101, 69, 237, 0.2);
+    transition: 0.2s ease;
+}
+
+.apnaLanding .landingGetStarted:hover {
+    background: var(--landing-purple-dark);
+    transform: translateY(-2px);
+}
+
+.apnaLanding .landingActions > span {
+    color: #9294ac;
+    font-size: 13px;
+}
+
+.apnaLanding .landingTrust {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 37px;
+}
+
+.apnaLanding .landingTrustIcon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eeeaff;
+    color: var(--landing-purple);
+}
+
+.apnaLanding .landingTrust p {
+    margin: 0;
+    color: var(--landing-muted);
+    font-size: 12px;
+}
+
+.apnaLanding .landingTrust strong {
+    color: var(--landing-text);
+}
+
+/* =====================================
+   HERO IMAGE
+===================================== */
+
+.apnaLanding .landingHeroVisual {
+    min-height: 430px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.apnaLanding .landingImageFrame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.apnaLanding .landingImageFrame img {
+    display: block;
+    width: 100%;
+    max-height: 470px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(50, 42, 100, 0.12));
+}
+
+.apnaLanding .landingVisualCircle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.apnaLanding .landingCircleOne {
+    width: 260px;
+    height: 260px;
+    top: 25px;
+    right: 5px;
+    background: #e7e0ff;
+}
+
+.apnaLanding .landingCircleTwo {
+    width: 145px;
+    height: 145px;
+    bottom: 25px;
+    left: 0;
+    background: #d8f7f1;
+}
+
+.apnaLanding .landingFloatingCard {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 17px;
+    border: 1px solid var(--landing-border);
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(53, 46, 105, 0.12);
+}
+
+.apnaLanding .landingOnlineDot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #20c9a1;
+}
+
+.apnaLanding .landingFloatingCard strong {
+    display: block;
+    color: var(--landing-text);
+    font-size: 12px;
+}
+
+.apnaLanding .landingFloatingCard p {
+    margin: 3px 0 0;
+    color: var(--landing-muted);
+    font-size: 10px;
+}
+
+/* =====================================
+   FEATURE CARDS
+===================================== */
+
+.apnaLanding .landingFeatureStrip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 10px 0 35px;
+}
+
+.apnaLanding .landingFeature {
+    min-height: 100px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--landing-border);
+    border-radius: 15px;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+.apnaLanding .landingFeature:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(60, 52, 110, 0.07);
+}
+
+.apnaLanding .landingFeatureIcon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+}
+
+.apnaLanding .landingFeatureIcon svg {
+    font-size: 25px;
+}
+
+.apnaLanding .purpleIcon {
+    background: #eeeaff;
+    color: #7255ed;
+}
+
+.apnaLanding .blueIcon {
+    background: #e5f5ff;
+    color: #32a5dc;
+}
+
+.apnaLanding .coralIcon {
+    background: #fff0e7;
+    color: #f28a5d;
+}
+
+.apnaLanding .landingFeature h3 {
+    margin: 0 0 5px;
+    color: var(--landing-text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.apnaLanding .landingFeature p {
+    margin: 0;
+    color: #9294aa;
+    font-size: 11px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.apnaLanding .landingFooter {
+    min-height: 90px;
+    padding: 22px 0;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--landing-border);
+    color: #8589a5;
+    font-size: 12px;
+}
+
+.apnaLanding .landingFooter p {
+    margin: 0;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+    .apnaLanding .landingMain {
+        width: 90%;
+    }
+
+    .apnaLanding .landingHero {
+        gap: 15px;
+    }
+
+    .apnaLanding .landingHeroContent h1 {
+        font-size: 48px;
+    }
+
+    .apnaLanding .landingFloatingCard {
+        right: -5px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+    .apnaLanding .landingNavbar {
+        min-height: 72px;
+        padding: 0 5%;
+    }
+
+    .apnaLanding .landingBrand img {
+        width: 39px;
+        height: 39px;
+    }
+
+    .apnaLanding .landingBrand h2 {
+        font-size: 17px;
+    }
+
+    .apnaLanding .landingBrand p {
+        font-size: 7px;
+    }
+
+    .apnaLanding .landingNavLinks {
+        gap: 3px;
+    }
+
+    .apnaLanding .landingNavLinks button {
+        min-height: 36px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .apnaLanding .landingNavLinks .landingLogin {
+        min-width: auto;
+        padding: 0 12px;
+    }
+
+    .apnaLanding .landingMain {
+        width: 90%;
+    }
+
+    .apnaLanding .landingHero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 45px 0 25px;
+    }
+
+    .apnaLanding .landingHeroContent h1 {
+        font-size: clamp(37px, 9vw, 49px);
+        letter-spacing: -1.6px;
+    }
+
+    .apnaLanding .landingDescription {
+        font-size: 14px;
+    }
+
+    .apnaLanding .landingHeroVisual {
+        min-height: 320px;
+    }
+
+    .apnaLanding .landingImageFrame img {
+        max-height: 350px;
+    }
+
+    .apnaLanding .landingCircleOne {
+        width: 180px;
+        height: 180px;
+    }
+
+    .apnaLanding .landingCircleTwo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .apnaLanding .landingFloatingCard {
+        right: 0;
+        bottom: 8px;
+    }
+
+    .apnaLanding .landingFeatureStrip {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .apnaLanding .landingFooter {
+        min-height: 90px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .apnaLanding .landingBrand h2 {
+        font-size: 15px;
+    }
+
+    .apnaLanding .landingBrand p {
+        letter-spacing: 1px;
+    }
+
+    .apnaLanding .landingNavLinks button {
+        padding: 0 6px;
+        font-size: 10px;
+    }
+
+    .apnaLanding .landingHeroContent h1 {
+        font-size: 36px;
+    }
+}

@@ -1,0 +1,475 @@
+
+/* =========================================
+   APNA VIDEOCALL — VIDEO MEETING UI
+========================================= */
+
+.meetVideoContainer {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+    background: #f3f0ff;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   REMOTE PARTICIPANT VIDEO LAYOUT
+========================================= */
+
+.conferenceView {
+    position: absolute;
+    inset: 0 0 100px 0;
+
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 480px), 1fr)
+    );
+    grid-auto-rows: minmax(0, 1fr);
+
+    gap: 16px;
+    padding: 20px;
+
+    box-sizing: border-box;
+    align-items: stretch;
+    justify-items: stretch;
+}
+
+.videoTile {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    background: #17152d;
+    border: 1px solid rgba(111, 76, 210, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(48, 32, 100, 0.12);
+}
+
+.videoTile video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #17152d;
+    border-radius: 20px;
+}
+
+.waitingMessage {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    color: #e5ddff;
+    font-size: 17px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* =========================================
+   LOCAL CAMERA / SCREEN PREVIEW
+========================================= */
+
+.meetUserVideo {
+    position: absolute;
+    width: clamp(150px, 20vw, 270px);
+    aspect-ratio: 16 / 9;
+    height: auto;
+
+    bottom: 115px;
+    left: 25px;
+
+    object-fit: cover;
+    background: #17152d;
+    border: 3px solid #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(30, 20, 70, 0.25);
+    z-index: 5;
+}
+
+/* =========================================
+   BOTTOM CALL CONTROL BAR
+========================================= */
+
+.buttonContainers {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    max-width: calc(100% - 24px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 22px;
+
+    background: #ffffff;
+    border: 1px solid #e8e0ff;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(68, 45, 130, 0.16);
+
+    z-index: 10;
+}
+
+.buttonContainers :global(.MuiIconButton-root) {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #6544c2 !important;
+    background: #f1edff !important;
+    border-radius: 15px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.buttonContainers :global(.MuiIconButton-root:hover) {
+    color: #5435ad !important;
+    background: #e3dcff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(100, 70, 190, 0.15);
+}
+
+/* End Call button stays red */
+
+.buttonContainers > :global(.MuiIconButton-root:nth-of-type(2)) {
+    color: #ef4444 !important;
+}
+
+.buttonContainers > :global(.MuiIconButton-root:nth-of-type(2)):hover {
+    color: #dc2626 !important;
+    background: #fee2e2 !important;
+}
+
+.buttonContainers svg {
+    font-size: 1.8rem;
+}
+
+/* =========================================
+   CHAT PANEL
+========================================= */
+
+.chatRoom {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    bottom: 110px;
+
+    width: min(360px, calc(100% - 36px));
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    color: #27213d;
+    border: 1px solid #e9e1ff;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(42, 29, 90, 0.18);
+
+    z-index: 8;
+    overflow: hidden;
+}
+
+.chatContainer {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.chatContainer h2 {
+    margin: 0 0 16px;
+    color: #382568;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.chattingDisplay {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 5px;
+}
+
+.chattingDisplay::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chattingDisplay::-webkit-scrollbar-thumb {
+    background: #d5c9f5;
+    border-radius: 10px;
+}
+
+.chatMessage {
+    margin-bottom: 15px;
+    padding: 12px 14px;
+    overflow-wrap: anywhere;
+    background: #f5f2ff;
+    border: 1px solid #eee8ff;
+    border-radius: 12px;
+}
+
+.senderName {
+    color: #7653c6;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.chatMessage p:last-child {
+    color: #302b40;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.emptyChat {
+    color: #9891a9;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.chattingArea {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #eee8ff;
+}
+
+.chattingArea :global(.MuiOutlinedInput-root) {
+    border-radius: 12px;
+    background: #faf9ff;
+}
+
+.chattingArea :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+    border-color: #8060d6;
+}
+
+.chattingArea :global(.MuiButton-root) {
+    padding: 10px 18px;
+    background: #7653d5;
+    color: #ffffff;
+    border-radius: 11px;
+    font-weight: 600;
+    text-transform: none;
+    transition: background 0.2s ease;
+}
+
+.chattingArea :global(.MuiButton-root:hover) {
+    background: #6040bd;
+}
+
+/* =========================================
+   JOINING / LOBBY SCREEN
+========================================= */
+
+.lobbyContainer {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+    padding: 40px 20px;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(191, 169, 255, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(105, 220, 211, 0.18),
+            transparent 35%
+        ),
+        #f5f2ff;
+
+    color: #29213f;
+}
+
+.lobbyContainer h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
+    text-align: center;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    color: #39266d;
+}
+
+.lobbyContainer :global(.MuiButton-root) {
+    min-width: 190px;
+    padding: 13px 28px;
+
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8060df, #6544c2);
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: none;
+
+    box-shadow: 0 7px 18px rgba(105, 73, 190, 0.25);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.lobbyContainer :global(.MuiButton-root:hover) {
+    background: linear-gradient(135deg, #7050d0, #5635ae);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(105, 73, 190, 0.3);
+}
+
+.lobbyVideo {
+    width: min(650px, 85vw);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    border-radius: 20px;
+    background: #17152d;
+    border: 4px solid #ffffff;
+
+    box-shadow:
+        0 12px 35px rgba(61, 42, 120, 0.16),
+        0 0 0 1px #e5dcff;
+}
+
+.lobbyVideo video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+    .conferenceView {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .videoTile,
+    .videoTile video {
+        border-radius: 15px;
+    }
+
+    .meetUserVideo {
+        width: 135px;
+        bottom: 105px;
+        left: 12px;
+        border-radius: 12px;
+    }
+
+    .chatRoom {
+        top: 10px;
+        right: 10px;
+        bottom: 100px;
+        width: min(350px, calc(100% - 20px));
+        border-radius: 16px;
+    }
+
+    .buttonContainers {
+        bottom: 12px;
+        gap: 7px;
+        padding: 9px 12px;
+        border-radius: 18px;
+    }
+
+    .buttonContainers :global(.MuiIconButton-root) {
+        width: 43px;
+        height: 43px;
+        border-radius: 13px;
+    }
+
+    .buttonContainers svg {
+        font-size: 1.65rem;
+    }
+
+    .lobbyContainer {
+        gap: 20px;
+        padding: 30px 16px;
+    }
+
+    .lobbyVideo {
+        width: min(550px, 90vw);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 400px) {
+    .meetUserVideo {
+        width: 105px;
+        bottom: 100px;
+        left: 8px;
+    }
+
+    .buttonContainers {
+        gap: 3px;
+        padding: 8px 9px;
+    }
+
+    .buttonContainers :global(.MuiIconButton-root) {
+        width: 39px;
+        height: 39px;
+    }
+
+    .buttonContainers svg {
+        font-size: 1.45rem;
+    }
+
+    .chatRoom {
+        top: 8px;
+        right: 8px;
+        bottom: 95px;
+        width: calc(100% - 16px);
+        padding: 14px;
+    }
+
+    .lobbyContainer {
+        gap: 18px;
+    }
+
+    .lobbyContainer h2 {
+        font-size: 27px;
+    }
+
+    .lobbyVideo {
+        width: 94vw;
+        border-radius: 14px;
+    }
+}
